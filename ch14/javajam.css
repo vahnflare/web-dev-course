@@ -1,0 +1,426 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #D2B48C;
+    color: #221811;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+#wrapper {
+    background-color: #231814;
+}
+
+header {
+    height: 128px;
+    padding: 5px 1em 5px 105px;
+    background: #D2B48C url("images/cup.jpg") no-repeat;
+    color: #231814;
+}
+
+header a {
+    text-decoration: none;
+}
+
+header a:link,
+header a:visited {
+    color: #231814;
+}
+
+header a:hover {
+    color: #FEF6C2;
+}
+
+h1 {
+    font-size: 2em;
+}
+
+h2,
+h3,
+dt {
+    color: #8C3826;
+}
+
+h4 {
+    padding-bottom: 0;
+    border-bottom: 1px solid #231814;
+    background-color: #D2B48C;
+    font-size: 1.2em;
+    text-transform: uppercase;
+}
+
+nav {
+    text-align: center;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.25em;
+}
+
+nav li {
+    width: 100%;
+    padding: 0.5em 1em;
+    border-bottom: 1px solid #FEF6C2;
+}
+
+nav a {
+    display: block;
+    text-decoration: none;
+}
+
+nav a:link {
+    color: #FEF6C2;
+}
+
+nav a:visited {
+    color: #D2B48C;
+}
+
+nav a:hover {
+    color: #CC9933;
+}
+
+main {
+    display: flow-root;
+    padding: 0 0 2em;
+    background-color: #FEF6C2;
+}
+
+main h2,
+main h3,
+main h4,
+main p,
+main div,
+main ul,
+main dl {
+    padding-left: 1em;
+    padding-right: 1em;
+}
+
+main ul {
+    padding-left: 2em;
+}
+
+#homehero,
+#heromugs,
+#heroguitar {
+    height: 300px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+#homehero {
+    background-image: url("images/road.jpg");
+}
+
+#heromugs {
+    background-image: url("images/threemugs.jpg");
+}
+
+#heroguitar {
+    background-image: url("images/guitar.jpg");
+}
+
+/* Chapter 9 Jobs banner on narrow screens. */
+#herojobs {
+    height: 300px;
+    background-image: url("images/coffeecup.jpg");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+main #flow {
+    padding-inline: 0;
+}
+
+#flow section {
+    padding-inline: 1em;
+}
+
+#flow section h3,
+#flow section p {
+    padding-inline: 0;
+}
+
+main .details {
+    padding-inline: 10%;
+}
+
+.details a {
+    text-decoration: none;
+}
+
+.details img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+#mobile {
+    display: inline;
+}
+
+#desktop {
+    display: none;
+}
+
+#jobs-content {
+    min-height: 220px;
+}
+
+footer {
+    padding: 1em;
+    border-top: 2px solid #8C3826;
+    background-color: #D2B48C;
+    font-size: 0.60em;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Chapter 8 Menu table. */
+table {
+    width: 90%;
+    margin: auto;
+    border-spacing: 0;
+}
+
+th,
+td {
+    padding: 10px;
+}
+
+tr:nth-of-type(odd) {
+    background-color: #D2B48C;
+}
+
+/* Chapter 9 single-column form on narrow screens. */
+form {
+    display: flex;
+    flex-direction: column;
+    padding-left: 1em;
+    width: 80%;
+}
+
+input,
+textarea {
+    margin-bottom: 0.5em;
+}
+
+audio {
+    display: block;
+    margin-top: 1em;
+}
+
+/* Medium screens use horizontal navigation and wider hero images. */
+@media (min-width: 600px) {
+    header {
+        padding-left: 0;
+        padding-right: 0;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 3em;
+    }
+
+    nav ul {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-around;
+    }
+
+    nav li {
+        width: auto;
+        border-bottom: none;
+    }
+
+    #homehero {
+        height: 50vh;
+        background-image: url("images/hero.jpg");
+    }
+
+    #heromugs {
+        background-image: url("images/heromugs.jpg");
+    }
+
+    #heroguitar {
+        background-image: url("images/heroguitar.jpg");
+    }
+
+    #herojobs {
+        background-image: url("images/herojobs.jpg");
+    }
+
+    #flow {
+        display: flex;
+        flex-direction: row;
+    }
+
+    #flow section {
+        flex: 1;
+        min-width: 0;
+    }
+
+    #mobile {
+        display: none;
+    }
+
+    #desktop {
+        display: inline;
+    }
+
+    .details {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 1em;
+    }
+
+    .details a {
+        flex-shrink: 0;
+    }
+
+    main .details p {
+        margin: 0;
+        padding: 0;
+    }
+
+    h4 {
+        margin-left: 10%;
+        margin-right: 10%;
+    }
+
+    /* Chapter 9 two-column form with labels on the left. */
+    form {
+        display: grid;
+        width: 40%;
+        gap: 1em;
+        grid-template-columns: 6em 1fr;
+    }
+
+    input[type="submit"] {
+        grid-column: 2;
+        width: 9em;
+    }
+}
+
+/* Large screens place navigation beside the main content. */
+@media (min-width: 1024px) {
+    @supports (display: grid) {
+        #wrapper {
+            display: grid;
+            grid-template:
+                "header header"
+                "nav    main"
+                "footer footer"
+                / 200px minmax(0, 1fr);
+        }
+
+        header {
+            grid-area: header;
+            background-image: url("images/coffeelogo.jpg");
+        }
+
+        nav {
+            grid-area: nav;
+        }
+
+        main {
+            grid-area: main;
+        }
+
+        footer {
+            grid-area: footer;
+        }
+
+        nav ul {
+            flex-direction: column;
+        }
+
+        nav li {
+            width: 100%;
+        }
+    }
+}
+
+/* Chapter 11 Music page. */
+.music-page .music-schedule {
+    width: 80%;
+    margin: 1.5rem auto 0;
+    padding: 0;
+}
+
+.music-page .music-schedule section + section {
+    margin-top: 1.5rem;
+}
+
+.music-page .music-month {
+    margin: 0 0 1rem;
+    padding: 0.2rem 1rem;
+    border-bottom: 1px solid #231814;
+    background-color: #D2B48C;
+    color: #231814;
+    font-size: 1.2em;
+    text-transform: uppercase;
+}
+
+main:is(.music-page, :has(#heroguitar)) :is(.details, .music-row) {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem 1rem;
+    width: 80%;
+    max-width: 33rem;
+    margin: 1rem auto 1.5rem;
+    padding: 0;
+}
+
+main:is(.music-page, :has(#heroguitar)) :is(.details, .music-row) img {
+    display: block;
+    width: 68px;
+    max-width: 100%;
+    height: auto;
+}
+
+main:is(.music-page, :has(#heroguitar)) :is(.details, .music-row) > p {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+main:is(.music-page, :has(#heroguitar)) :is(.details, .music-row) > audio {
+    grid-column: 2;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .music-page .music-schedule {
+        width: 90%;
+    }
+
+    main:is(.music-page, :has(#heroguitar)) :is(.details, .music-row) > audio {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 850px) {
+    main:is(.music-page, :has(#heroguitar)) :is(.details, .music-row) {
+        grid-template-columns: 68px minmax(0, 9rem) minmax(0, 1fr);
+        width: 75%;
+    }
+
+    main:is(.music-page, :has(#heroguitar)) :is(.details, .music-row) > audio {
+        grid-column: 3;
+        align-self: end;
+    }
+}
