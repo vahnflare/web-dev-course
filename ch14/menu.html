@@ -5,6 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JavaJam Coffee Bar Menu</title>
     <link rel="stylesheet" href="javajam.css">
+
+    <style>
+        #java-price-form {
+            display: block;
+            width: auto;
+            margin: 1em 0 0;
+            padding: 0;
+        }
+
+        #java-price {
+            width: 8em;
+            max-width: 100%;
+            margin: 0;
+        }
+
+        #java-price-result:not([hidden]) {
+            display: block;
+            margin-top: 0.5em;
+        }
+
+        #java-price-form button {
+            margin-left: 0.35rem;
+            padding: 0.5rem 0.85rem;
+            border: 1px solid #231814;
+            border-radius: 4px;
+            background-color: #231814;
+            color: #FEF6C2;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #java-price-form button:hover {
+            background-color: #483328;
+        }
+    </style>
 </head>
 <body>
     <div id="wrapper">
@@ -40,8 +76,16 @@
                     <tr>
                         <th scope="row">Just Java</th>
                         <td>
-                            Regular house blend, decaffeinated coffee, or flavor of the day.<br>
-                            Endless Cup $3.50
+                            Regular house blend, decaffeinated coffee, or flavor of the day.
+                            Choose your own price. Place your price in the textbox and click submit.
+
+                            <form id="java-price-form">
+                                <label for="java-price">Price of the cup: $</label>
+                                <input type="text" id="java-price" name="price"
+                                       inputmode="decimal" maxlength="12" required>
+                                <button type="submit" disabled>Submit Price</button>
+                                <output id="java-price-result" for="java-price" hidden></output>
+                            </form>
                         </td>
                     </tr>
                     <tr>
@@ -70,5 +114,41 @@
             <a href="mailto:ivanloe@manuel.com">ivanloe@manuel.com</a>
         </footer>
     </div>
+
+    <script>
+        const form = document.getElementById("java-price-form");
+        const priceInput = document.getElementById("java-price");
+        const result = document.getElementById("java-price-result");
+        const submitButton = form.querySelector("button");
+
+        const dollars = new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD"
+        });
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const price = priceInput.value.trim();
+            result.hidden = false;
+
+            if (!/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(price)) {
+                priceInput.setAttribute("aria-invalid", "true");
+                result.textContent = "Enter a price like 3 or 3.50.";
+                priceInput.focus();
+                return;
+            }
+
+            priceInput.removeAttribute("aria-invalid");
+            result.textContent = `Your Price is ${dollars.format(Number(price))}`;
+        });
+
+        priceInput.addEventListener("input", () => {
+            priceInput.removeAttribute("aria-invalid");
+            result.hidden = true;
+        });
+
+        submitButton.disabled = false;
+    </script>
 </body>
 </html>
