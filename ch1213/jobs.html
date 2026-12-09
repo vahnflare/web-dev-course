@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaJam Coffee Bar Jobs</title>
+    <meta name="description"
+      content="Visit JavaJam Coffee Bar for delicious coffee and treats and listen to amazing live music. 
+      Purchase our colorful tee-shirts and mugs online or in-store.">
+    <link rel="stylesheet" href="javajam.css">
+
+    <style>
+        #jobsForm {
+            display: grid;
+            grid-template-columns: 90px minmax(0, 284px);
+            gap: 20px 16px;
+            align-items: start;
+            margin: 0;
+            padding: 0 1em 2em;
+        }
+
+        #jobsForm > label {
+            margin: 0;
+            padding: 0;
+            width: auto;
+            text-align: left;
+        }
+
+        #jobsForm > input,
+        #jobsForm > textarea {
+            box-sizing: border-box;
+            min-width: 0;
+            width: 100%;
+            margin: 0;
+        }
+
+        #jobsForm > textarea {
+            resize: vertical;
+        }
+
+        #jobsForm > #mySubmit {
+            grid-column: 2;
+            width: auto;
+            min-width: 114px;
+            justify-self: start;
+        }
+
+        @media (max-width: 480px) {
+            #jobsForm {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 8px;
+            }
+
+            #jobsForm > input,
+            #jobsForm > textarea {
+                margin-bottom: 12px;
+            }
+
+            #jobsForm > #mySubmit {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <header>
+            <h1><a href="index.html">JavaJam Coffee Bar</a></h1>
+        </header>
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="music.html">Music</a></li>
+                <li><a href="jobs.html" aria-current="page">Jobs</a></li>
+                <li><a href="gear.html">Gear</a></li>
+                <li><a href="gearmals.html">GearMals</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <div id="herojobs"></div>
+
+            <h2>Jobs at JavaJam</h2>
+            <p>
+                Want to work at JavaJam? Fill out the form below to start
+                your application. All information is required.
+            </p>
+
+            <form id="jobsForm" method="post"
+                  action="https://webdevbasics.net/scripts/javajam8.php">
+                <label for="myFName">First Name:</label>
+                <input type="text" id="myFName" name="myFName"
+                       autocomplete="given-name" required>
+
+                <label for="myLName">Last Name:</label>
+                <input type="text" id="myLName" name="myLName"
+                       autocomplete="family-name" required>
+
+                <label for="myAddress">Street Address:</label>
+                <input type="text" id="myAddress" name="myAddress"
+                       autocomplete="address-line1" required>
+
+                <label for="myCity">Applicant's City:</label>
+                <input type="text" id="myCity" name="myCity"
+                       autocomplete="address-level2" required>
+
+                <label for="myState">Applicant's State:</label>
+                <input type="text" id="myState" name="myState"
+                       autocomplete="address-level1" minlength="2"
+                       maxlength="2" required>
+
+                <label for="myZip">Zip Code:</label>
+                <input type="text" id="myZip" name="myZip"
+                       autocomplete="postal-code" inputmode="numeric"
+                       pattern="[0-9]{5}" maxlength="5"
+                       title="Enter a 5-digit ZIP code" required>
+
+                <label for="myPhone">Phone No:</label>
+                <input type="tel" id="myPhone" name="myPhone"
+                       inputmode="numeric" pattern="[0-9]{10}" maxlength="10"
+                       title="Enter 10 digits without spaces or dashes" required>
+
+                <label for="myEmail">E-mail:</label>
+                <input type="email" id="myEmail" name="myEmail"
+                       autocomplete="email" required>
+
+                <label for="myStart">Start Date:</label>
+                <input type="date" id="myStart" name="myStart" required>
+
+                <label for="myExperience">Experience:</label>
+                <textarea id="myExperience" name="myExperience"
+                          rows="2" required></textarea>
+
+                <input type="submit" id="mySubmit" value="Apply Now">
+            </form>
+        </main>
+
+        <footer>
+            Copyright &copy; 2020 JavaJam Coffee Bar<br>
+            <a href="mailto:ivanloe@manuel.com">ivanloe@manuel.com</a>
+        </footer>
+    </div>
+</body>
+</html>
