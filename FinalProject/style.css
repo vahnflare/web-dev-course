@@ -230,6 +230,37 @@ h2 {
     font-size: 24px;
 }
 
+/* Patients page visit preparation table */
+.visit-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.visit-table caption {
+    padding-bottom: 12px;
+    color: var(--navy);
+    font-weight: bold;
+    text-align: left;
+}
+
+.visit-table th,
+.visit-table td {
+    padding: 12px;
+    border: 1px solid #B8CDD1;
+    text-align: left;
+    vertical-align: top;
+}
+
+.visit-table thead th {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+.visit-table tbody th {
+    background-color: var(--pale-teal);
+    color: var(--navy);
+}
+
 /* Footer */
 .site-footer {
     padding: 28px 0;
@@ -304,7 +335,17 @@ h2 {
     .hero {
         padding: 40px 0;
     }
+
+    .visit-table-card {
+        padding: 14px;
+    }
+
+    .visit-table th,
+    .visit-table td {
+        padding: 8px;
+    }
 }
+
 /* Services page hospital image */
 .services-banner {
     height: clamp(220px, 30vw, 400px);
@@ -314,6 +355,7 @@ h2 {
     background-position: center;
     background-repeat: no-repeat;
 }
+
 /* Visitors page reception banner */
 .visitors-banner {
     height: clamp(220px, 30vw, 400px);
@@ -323,6 +365,7 @@ h2 {
     background-position: center;
     background-repeat: no-repeat;
 }
+
 /* Doctors and Patients page banners */
 .doctors-banner,
 .patients-banner {
