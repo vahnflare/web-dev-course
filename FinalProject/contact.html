@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Find contact information, office hours, and visitor resources for Harmony Community Hospital.">
+    <title>Harmony Community Hospital | Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .contact-card {
+            max-width: 48rem;
+            padding: clamp(1.25rem, 4vw, 2rem);
+        }
+
+        #contact-notice {
+            margin: 0 0 1.5rem;
+            padding: 0.75rem 1rem;
+            border-left: 3px solid #007c83;
+            border-radius: 0.25rem;
+            background: #edf7f7;
+            color: #173946;
+        }
+
+        #contact-form,
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        #contact-form[hidden],
+        #contact-summary[hidden] {
+            display: none;
+        }
+
+        #contact-form label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        #contact-form input,
+        #contact-form select,
+        #contact-form textarea {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            padding: 0.65rem 0.75rem;
+            border: 1px solid #829ca5;
+            border-radius: 0.4rem;
+            background: #fff;
+            color: #173946;
+            font: inherit;
+        }
+
+        #contact-form textarea {
+            resize: vertical;
+        }
+
+        #contact-form .form-help {
+            margin: 0.4rem 0 0;
+            font-size: 0.9rem;
+        }
+
+        .contact-wide,
+        #contact-form button {
+            grid-column: 1 / -1;
+        }
+
+        #contact-form button {
+            justify-self: start;
+        }
+
+        .contact-card :focus-visible {
+            outline: 3px solid #007c83;
+            outline-offset: 2px;
+        }
+
+        #contact-summary {
+            overflow: hidden;
+            border: 1px solid #c8dddd;
+            border-radius: 0.75rem;
+            background: #fff;
+        }
+
+        #contact-summary-heading {
+            margin: 0;
+            padding: 1.25rem;
+            background: #07535c;
+            color: #fff;
+        }
+
+        .contact-summary-body {
+            padding: 1.25rem;
+        }
+
+        .contact-summary-body > p {
+            margin: 0 0 1rem;
+        }
+
+        .contact-details {
+            margin: 0 0 1.25rem;
+        }
+
+        .contact-details div {
+            padding: 0.75rem;
+            border-radius: 0.4rem;
+            background: #edf7f7;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-details dt {
+            font-weight: 700;
+        }
+
+        .contact-details dd {
+            margin: 0.25rem 0 0;
+        }
+
+        #review-message {
+            white-space: pre-wrap;
+        }
+
+        @media (max-width: 640px) {
+            #contact-form,
+            .contact-details {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" href="index.html">
+                <span class="logo-icon" aria-hidden="true">+</span>
+                <span>Harmony Community Hospital</span>
+            </a>
+        </div>
+    </header>
+
+    <nav class="site-nav" aria-label="Main navigation">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="doctors.html">Our Doctors</a></li>
+                <li><a href="appointments.html">Appointments</a></li>
+                <li><a href="patients.html">Patients</a></li>
+                <li><a href="visitors.html">Visitors</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html" aria-current="page">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" aria-labelledby="contact-heading">
+            <div class="container">
+                <h1 id="contact-heading">Contact Us</h1>
+                <p>Find contact information, office hours, and visitor resources.</p>
+                <a class="button" href="#message-heading">Write a Message</a>
+                <a class="button button-secondary" href="faq.html">
+                    Browse Common Questions
+                </a>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="details-heading">
+            <div class="container">
+                <h2 id="details-heading">Sample Contact Information</h2>
+                <p>The contact details below are fictional.</p>
+
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>Hospital Location</h3>
+                        <p>
+                            Harmony Community Hospital<br>
+                            100 Harmony Way<br>
+                            Harmony, IN 00000
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h3>Phone and Email</h3>
+                        <p><strong>Sample phone:</strong><br>(317) 555-0142</p>
+                        <p>
+                            <strong>Sample email:</strong><br>
+                            info@harmonyhospital.example
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h3>Administrative Office Hours</h3>
+                        <p><strong>Monday through Friday:</strong><br>8 a.m. to 5 p.m.</p>
+                        <p><strong>Saturday and Sunday:</strong><br>Closed</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="message-heading">
+            <div class="container">
+                <h2 id="message-heading">Contact Form</h2>
+
+                <div class="form-layout">
+                    <div class="card contact-card">
+                        <p id="contact-notice">
+                            We will send you an email once we receive your message.
+                        </p>
+
+                        <form id="contact-form" aria-describedby="contact-notice">
+                            <div class="form-field">
+                                <label for="contact-name">Full Name (required)</label>
+                                <input type="text" id="contact-name" name="contact-name"
+                                       placeholder="Alex Sample" autocomplete="off"
+                                       maxlength="80" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="contact-email">Email Address (required)</label>
+                                <input type="email" id="contact-email" name="contact-email"
+                                       placeholder="alex@example.com" autocomplete="off"
+                                       maxlength="120" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="contact-topic">Topic (required)</label>
+                                <select id="contact-topic" name="contact-topic" required>
+                                    <option value="">Select a topic</option>
+                                    <option value="General Information">General Information</option>
+                                    <option value="Patient Information">Patient Information</option>
+                                    <option value="Visitor Information">Visitor Information</option>
+                                    <option value="Website Feedback">Website Feedback</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field contact-wide">
+                                <label for="contact-message">Message (required)</label>
+                                <textarea id="contact-message" name="contact-message"
+                                          rows="6" maxlength="1000"
+                                          placeholder="How can we help?"
+                                          aria-describedby="message-help" required></textarea>
+                                <p class="form-help" id="message-help">Maximum 1,000 characters.</p>
+                            </div>
+
+                            <button class="button" type="submit" disabled>Send Message</button>
+                        </form>
+
+                        <section id="contact-summary"
+                                 aria-labelledby="contact-summary-heading" hidden>
+                            <h3 id="contact-summary-heading" tabindex="-1">
+                                Thank You for Reaching Out
+                            </h3>
+
+                            <div class="contact-summary-body">
+                                <p>
+                                    <strong>Submission complete.</strong>
+                                    Your message details are shown below.
+                                </p>
+
+                                <dl class="contact-details">
+                                    <div>
+                                        <dt>Full Name</dt>
+                                        <dd id="review-name"></dd>
+                                    </div>
+                                    <div>
+                                        <dt>Email Address</dt>
+                                        <dd id="review-email"></dd>
+                                    </div>
+                                    <div>
+                                        <dt>Topic</dt>
+                                        <dd id="review-topic"></dd>
+                                    </div>
+                                    <div class="contact-wide">
+                                        <dt>Message</dt>
+                                        <dd id="review-message"></dd>
+                                    </div>
+                                </dl>
+
+                                <button class="button" type="button" id="edit-message">
+                                    Edit Message
+                                </button>
+                            </div>
+                        </section>
+
+                        <noscript>
+                            <p>Enable JavaScript to use this contact form.</p>
+                        </noscript>
+                    </div>
+
+                    <aside class="callout" aria-labelledby="resources-heading">
+                        <h3 id="resources-heading">Find Information Quickly</h3>
+                        <ul>
+                            <li><a href="appointments.html">Appointment information</a></li>
+                            <li><a href="patients.html">Patient information</a></li>
+                            <li><a href="visitors.html">Visitor information</a></li>
+                            <li><a href="faq.html">Frequently asked questions</a></li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="arrival-heading">
+            <div class="container">
+                <div class="callout">
+                    <h2 id="arrival-heading">Looking for Arrival Information?</h2>
+                    <p>Our visitor page describes the campus parking area, main entrance, and welcome desk.</p>
+                    <a href="visitors.html">Explore visitor information</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Harmony Community Hospital.</p>
+            <p>Fictional hospital &mdash; student project. This website does not provide medical services.</p>
+        </div>
+    </footer>
+
+    <script>
+        const contactForm = document.getElementById("contact-form");
+        const summary = document.getElementById("contact-summary");
+        const summaryHeading = document.getElementById("contact-summary-heading");
+        const nameField = document.getElementById("contact-name");
+        const messageField = document.getElementById("contact-message");
+        const sendButton = contactForm.querySelector('button[type="submit"]');
+
+        for (const field of [nameField, messageField]) {
+            field.addEventListener("input", () => {
+                field.setCustomValidity("");
+            });
+        }
+
+        contactForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            nameField.setCustomValidity(
+                nameField.value.trim() ? "" : "Enter your name."
+            );
+            messageField.setCustomValidity(
+                messageField.value.trim() ? "" : "Enter a message."
+            );
+
+            if (!contactForm.reportValidity()) {
+                return;
+            }
+
+            const details = new FormData(contactForm);
+
+            for (const field of ["name", "email", "topic", "message"]) {
+                document.getElementById(`review-${field}`).textContent =
+                    details.get(`contact-${field}`).trim();
+            }
+
+            contactForm.hidden = true;
+            summary.hidden = false;
+            summaryHeading.focus();
+        });
+
+        document.getElementById("edit-message").addEventListener("click", () => {
+            summary.hidden = true;
+            contactForm.hidden = false;
+            nameField.focus();
+        });
+
+        sendButton.disabled = false;
+    </script>
+</body>
+</html>

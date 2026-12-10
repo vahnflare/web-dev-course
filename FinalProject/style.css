@@ -1,0 +1,345 @@
+/* Shared colors and basic layout */
+:root {
+    --navy: #143443;
+    --teal: #00858D;
+    --background: #F3F7F8;
+    --pale-teal: #E6F2F2;
+    --text: #12384A;
+    --white: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    background-image: url("Harmony Images/hospital-background-blurred.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+/* Centered page */
+.page-wrapper {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: var(--background);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+a {
+    color: #006C73;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 4px;
+}
+
+/* Hospital name and medical cross */
+.site-header {
+    background-color: var(--white);
+    padding: 22px 0;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--navy);
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background-color: var(--teal);
+    color: var(--white);
+    font-size: 34px;
+    line-height: 1;
+}
+
+/* Navigation */
+.site-nav {
+    background-color: var(--navy);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px 0;
+    margin: 0;
+    list-style: none;
+}
+
+.nav-links a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 5px;
+    color: var(--white);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+    background-color: var(--teal);
+}
+
+.site-nav a:focus-visible {
+    outline-color: #7DE2E2;
+}
+
+/* Hospital banner */
+#homehero {
+    height: clamp(220px, 30vw, 400px);
+    background-color: var(--pale-teal);
+    background-image: url("Harmony Images/hospital-exterior.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Home page introduction */
+.hero {
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 65px 0;
+}
+
+.eyebrow {
+    color: #7DE2E2;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 750px;
+    margin: 12px 0 20px;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15;
+}
+
+.hero p {
+    max-width: 680px;
+}
+
+/* Buttons */
+.button {
+    display: inline-block;
+    margin: 12px 8px 0 0;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background-color: var(--teal);
+    color: var(--white);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: #006C73;
+}
+
+.button-secondary {
+    border-color: var(--white);
+    background-color: transparent;
+}
+
+.button-secondary:hover {
+    background-color: #1C4354;
+}
+
+/* Content sections and cards */
+.section {
+    padding: 45px 0;
+}
+
+h2,
+h3 {
+    line-height: 1.3;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card {
+    padding: 25px;
+    border: 1px solid #DCE6EA;
+    border-radius: 12px;
+    background-color: var(--white);
+}
+
+/* Card images on all screen sizes */
+.card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 18px;
+    border-radius: 8px;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.card a {
+    font-weight: bold;
+}
+
+.callout {
+    padding: 28px;
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    background-color: var(--pale-teal);
+}
+
+.callout h2 {
+    font-size: 24px;
+}
+
+/* Footer */
+.site-footer {
+    padding: 28px 0;
+    background-color: var(--navy);
+    color: var(--white);
+    font-size: 14px;
+}
+
+.site-footer p {
+    margin: 6px 0;
+}
+
+/* Expandable FAQ questions */
+.faq-list {
+    display: grid;
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.faq-item {
+    border: 1px solid #DCE6EA;
+    border-radius: 10px;
+    background-color: var(--white);
+}
+
+.faq-item summary {
+    padding: 20px;
+    border-radius: 10px;
+    color: var(--navy);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.faq-item summary:hover {
+    background-color: var(--pale-teal);
+}
+
+.faq-item summary:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+}
+
+.faq-item[open] summary {
+    border-bottom: 1px solid #DCE6EA;
+    border-radius: 10px 10px 0 0;
+    background-color: var(--pale-teal);
+}
+
+.faq-answer {
+    padding: 0 20px 8px;
+}
+
+/* Smaller screens */
+@media (max-width: 760px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .page-wrapper {
+        width: 96%;
+        margin: 10px auto;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .hero {
+        padding: 40px 0;
+    }
+}
+/* Services page hospital image */
+.services-banner {
+    height: clamp(220px, 30vw, 400px);
+    background-color: var(--pale-teal);
+    background-image: url("Harmony Images/hospital-clinical.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+/* Visitors page reception banner */
+.visitors-banner {
+    height: clamp(220px, 30vw, 400px);
+    background-color: var(--pale-teal);
+    background-image: url("Harmony Images/hospital-reception.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+/* Doctors and Patients page banners */
+.doctors-banner,
+.patients-banner {
+    height: clamp(220px, 30vw, 400px);
+    background-color: var(--pale-teal);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Medical team image */
+.doctors-banner {
+    background-image: url("Harmony Images/hospital-team.png");
+    background-position: center 30%;
+}
+
+/* Patient room image */
+.patients-banner {
+    background-image: url("Harmony Images/hospital-patient-room.png");
+}

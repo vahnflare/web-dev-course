@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Choose a department and enter your preferred visit date and time on the Harmony Community Hospital student project site.">
+    <title>Harmony Community Hospital | Appointments</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .appointment-card {
+            max-width: 48rem;
+            padding: clamp(1.25rem, 4vw, 2rem);
+        }
+
+        .appointment-notice {
+            margin: 0 0 1.5rem;
+            padding: 0.75rem 1rem;
+            border-left: 3px solid #007c83;
+            border-radius: 0.25rem;
+            background: #edf7f7;
+            color: #173946;
+        }
+
+        #appointment-form,
+        .summary-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        #appointment-form[hidden],
+        #request-summary[hidden] {
+            display: none;
+        }
+
+        #appointment-form label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        #appointment-form input,
+        #appointment-form select {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            min-height: 2.85rem;
+            margin: 0;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid #829ca5;
+            border-radius: 0.4rem;
+            background: #fff;
+            color: #173946;
+            font: inherit;
+        }
+
+        .appointment-card :focus-visible {
+            outline: 3px solid #007c83;
+            outline-offset: 2px;
+        }
+
+        #appointment-form .form-help {
+            margin: 0.4rem 0 0;
+            font-size: 0.9rem;
+        }
+
+        #appointment-form button {
+            grid-column: 1 / -1;
+            justify-self: start;
+        }
+
+        #request-summary {
+            overflow: hidden;
+            border: 1px solid #c8dddd;
+            border-radius: 0.75rem;
+            background: #fff;
+        }
+
+        .summary-header {
+            padding: 1.25rem;
+            background: #07535c;
+            color: #fff;
+        }
+
+        .summary-header h3 {
+            margin: 0;
+            color: inherit;
+        }
+
+        .summary-body {
+            padding: 1.25rem;
+        }
+
+        .summary-details {
+            gap: 0.75rem;
+            margin: 0 0 1.25rem;
+        }
+
+        .summary-details div {
+            padding: 0.75rem;
+            border-radius: 0.4rem;
+            background: #edf7f7;
+            overflow-wrap: anywhere;
+        }
+
+        .summary-details dt {
+            font-weight: 700;
+        }
+
+        .summary-details dd {
+            margin: 0.25rem 0 0;
+        }
+
+        .summary-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 640px) {
+            #appointment-form,
+            .summary-details {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" href="index.html">
+                <span class="logo-icon" aria-hidden="true">+</span>
+                <span>Harmony Community Hospital</span>
+            </a>
+        </div>
+    </header>
+
+    <nav class="site-nav" aria-label="Main navigation">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="doctors.html">Our Doctors</a></li>
+                <li><a href="appointments.html" aria-current="page">Appointments</a></li>
+                <li><a href="patients.html">Patients</a></li>
+                <li><a href="visitors.html">Visitors</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" aria-labelledby="appointments-heading">
+            <div class="container">
+                <h1 id="appointments-heading">Appointments</h1>
+                <p>Choose a department and enter your preferred date and time.</p>
+                <a class="button" href="#form-heading">Request an Appointment</a>
+                <a class="button button-secondary" href="doctors.html">Meet Our Doctors</a>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="form-heading">
+            <div class="container">
+                <h2 id="form-heading">Appointment Request</h2>
+
+                <div class="form-layout">
+                    <div class="card appointment-card">
+                        <p class="appointment-notice" id="appointment-notice">
+                            <strong>Student project.</strong>
+                            Use fictional details. Appointment booking is unavailable.
+                        </p>
+
+                        <form id="appointment-form" method="post"
+                              action="https://webdevbasics.net/scripts/demo.php"
+                              aria-describedby="appointment-notice">
+
+                            <div class="form-field">
+                                <label for="patient-name">Patient Name (required)</label>
+                                <input type="text" id="patient-name" name="Patient_Name"
+                                       placeholder="Example: Alex Sample"
+                                       autocomplete="off" maxlength="80" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="department">Department (required)</label>
+                                <select id="department" name="Department" required>
+                                    <option value="">Select a department</option>
+                                    <option value="Family Medicine">Family Medicine</option>
+                                    <option value="Pediatrics">Pediatrics</option>
+                                    <option value="Cardiology">Cardiology</option>
+                                    <option value="General Surgery Consultation">General Surgery Consultation</option>
+                                    <option value="Diagnostic Imaging">Diagnostic Imaging</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="preferred-date">Preferred Date (required)</label>
+                                <input type="date" id="preferred-date" name="Preferred_Date"
+                                       aria-describedby="date-help" required>
+                                <p class="form-help" id="date-help">Choose a date after today.</p>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="preferred-time">Preferred Time (required)</label>
+                                <select id="preferred-time" name="Preferred_Time" required>
+                                    <option value="">Select a time preference</option>
+                                    <option value="Morning (9 a.m. to noon)">Morning (9 a.m. to noon)</option>
+                                    <option value="Afternoon (1 p.m. to 4 p.m.)">Afternoon (1 p.m. to 4 p.m.)</option>
+                                </select>
+                            </div>
+
+                            <button class="button" type="submit">Request</button>
+                        </form>
+
+                        <section id="request-summary" aria-labelledby="summary-heading" hidden>
+                            <div class="summary-header">
+                                <h3 id="summary-heading" tabindex="-1">
+                                    Appointment Request Summary
+                                </h3>
+                            </div>
+
+                            <div class="summary-body">
+                                <p>Review the details you entered.</p>
+
+                                <dl class="summary-details">
+                                    <div>
+                                        <dt>Patient Name</dt>
+                                        <dd id="summary-name"></dd>
+                                    </div>
+                                    <div>
+                                        <dt>Department</dt>
+                                        <dd id="summary-department"></dd>
+                                    </div>
+                                    <div>
+                                        <dt>Preferred Date</dt>
+                                        <dd id="summary-date"></dd>
+                                    </div>
+                                    <div>
+                                        <dt>Preferred Time</dt>
+                                        <dd id="summary-time"></dd>
+                                    </div>
+                                </dl>
+
+                                <p>See the results page with your entries.</p>
+
+                                <div class="summary-actions">
+                                    <button class="button" type="button" id="edit-request">
+                                        Edit Details
+                                    </button>
+                                    <button class="button button-secondary" type="submit"
+                                            form="appointment-form" id="send-request">
+                                        Send to Course Script
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <aside class="callout" aria-labelledby="before-heading">
+                        <h3 id="before-heading">Plan Your Visit</h3>
+                        <p>Explore departments and patient information before choosing your preferences.</p>
+                        <ul>
+                            <li><a href="doctors.html">Meet our doctors</a></li>
+                            <li><a href="departments.html">Explore departments</a></li>
+                            <li><a href="patients.html">Read patient information</a></li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Harmony Community Hospital.</p>
+            <p>Fictional hospital &mdash; student project. This website does not provide medical services.</p>
+        </div>
+    </footer>
+
+    <script>
+        const form = document.getElementById("appointment-form");
+        const dateInput = document.getElementById("preferred-date");
+        const patientName = document.getElementById("patient-name");
+        const summary = document.getElementById("request-summary");
+        const summaryHeading = document.getElementById("summary-heading");
+        const sendButton = document.getElementById("send-request");
+        const editButton = document.getElementById("edit-request");
+
+        function updateMinimumDate() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+
+            const year = tomorrow.getFullYear();
+            const month = String(tomorrow.getMonth() + 1).padStart(2, "0");
+            const day = String(tomorrow.getDate()).padStart(2, "0");
+
+            dateInput.min = `${year}-${month}-${day}`;
+        }
+
+        function showForm() {
+            summary.hidden = true;
+            form.hidden = false;
+        }
+
+        function showSummary() {
+            const details = new FormData(form);
+            const date = new Date(`${details.get("Preferred_Date")}T12:00:00`);
+            const formattedDate = new Intl.DateTimeFormat("en-US", {
+                dateStyle: "long"
+            }).format(date);
+
+            document.getElementById("summary-name").textContent = details.get("Patient_Name");
+            document.getElementById("summary-department").textContent = details.get("Department");
+            document.getElementById("summary-date").textContent = formattedDate;
+            document.getElementById("summary-time").textContent = details.get("Preferred_Time");
+
+            form.hidden = true;
+            summary.hidden = false;
+            summaryHeading.focus();
+        }
+
+        updateMinimumDate();
+        dateInput.addEventListener("focus", updateMinimumDate);
+
+        patientName.addEventListener("input", () => {
+            patientName.setCustomValidity("");
+        });
+
+        form.addEventListener("invalid", showForm, true);
+
+        form.addEventListener("submit", (event) => {
+            updateMinimumDate();
+            patientName.value = patientName.value.trim();
+            patientName.setCustomValidity(
+                patientName.value ? "" : "Enter a fictional patient name."
+            );
+
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                form.reportValidity();
+                return;
+            }
+
+            if (event.submitter === sendButton) {
+                return;
+            }
+
+            event.preventDefault();
+            showSummary();
+        });
+
+        editButton.addEventListener("click", () => {
+            showForm();
+            patientName.focus();
+        });
+    </script>
+</body>
+</html>
