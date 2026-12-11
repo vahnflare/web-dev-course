@@ -213,7 +213,7 @@
                 <div class="form-layout">
                     <div class="card contact-card">
                         <p id="contact-notice">
-                            We will send you an email once we receive your message.
+                            Use fictional details to try the form and review your entries below.
                         </p>
 
                         <form id="contact-form" aria-describedby="contact-notice">
@@ -229,6 +229,17 @@
                                 <input type="email" id="contact-email" name="contact-email"
                                        placeholder="alex@example.com" autocomplete="off"
                                        maxlength="120" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="contact-phone">Phone Number (required)</label>
+                                <input type="tel" id="contact-phone" name="contact-phone"
+                                       placeholder="317-555-0142" autocomplete="off"
+                                       aria-describedby="phone-help" required>
+                                <p class="form-help" id="phone-help">
+                                    Enter 10 digits with or without dashes. The summary shows
+                                    the number in xxx-xxx-xxxx format.
+                                </p>
                             </div>
 
                             <div class="form-field">
@@ -257,14 +268,11 @@
                         <section id="contact-summary"
                                  aria-labelledby="contact-summary-heading" hidden>
                             <h3 id="contact-summary-heading" tabindex="-1">
-                                Thank You for Reaching Out
+                                Message Summary
                             </h3>
 
                             <div class="contact-summary-body">
-                                <p>
-                                    <strong>Submission complete.</strong>
-                                    Your message details are shown below.
-                                </p>
+                                <p>Review the details you entered.</p>
 
                                 <dl class="contact-details">
                                     <div>
@@ -274,6 +282,10 @@
                                     <div>
                                         <dt>Email Address</dt>
                                         <dd id="review-email"></dd>
+                                    </div>
+                                    <div>
+                                        <dt>Phone Number</dt>
+                                        <dd id="review-phone"></dd>
                                     </div>
                                     <div>
                                         <dt>Topic</dt>
@@ -332,10 +344,11 @@
         const summary = document.getElementById("contact-summary");
         const summaryHeading = document.getElementById("contact-summary-heading");
         const nameField = document.getElementById("contact-name");
+        const phoneField = document.getElementById("contact-phone");
         const messageField = document.getElementById("contact-message");
         const sendButton = contactForm.querySelector('button[type="submit"]');
 
-        for (const field of [nameField, messageField]) {
+        for (const field of [nameField, phoneField, messageField]) {
             field.addEventListener("input", () => {
                 field.setCustomValidity("");
             });
@@ -347,6 +360,16 @@
             nameField.setCustomValidity(
                 nameField.value.trim() ? "" : "Enter your name."
             );
+
+            const phone = phoneField.value.trim();
+            const phonePattern = /^(?:\d{10}|\d{3}-\d{3}-\d{4})$/;
+
+            phoneField.setCustomValidity(
+                phonePattern.test(phone)
+                    ? ""
+                    : "Enter 10 digits, such as 3175550142 or 317-555-0142."
+            );
+
             messageField.setCustomValidity(
                 messageField.value.trim() ? "" : "Enter a message."
             );
@@ -355,9 +378,15 @@
                 return;
             }
 
+            const digits = phone.replace(/-/g, "");
+            phoneField.value = digits.replace(
+                /^(\d{3})(\d{3})(\d{4})$/,
+                "$1-$2-$3"
+            );
+
             const details = new FormData(contactForm);
 
-            for (const field of ["name", "email", "topic", "message"]) {
+            for (const field of ["name", "email", "phone", "topic", "message"]) {
                 document.getElementById(`review-${field}`).textContent =
                     details.get(`contact-${field}`).trim();
             }

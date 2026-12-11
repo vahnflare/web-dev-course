@@ -189,6 +189,16 @@
                             </div>
 
                             <div class="form-field">
+                                <label for="patient-phone">Phone Number (required)</label>
+                                <input type="tel" id="patient-phone" name="Phone_Number"
+                                       placeholder="317-555-0142" autocomplete="off"
+                                       aria-describedby="appointment-phone-help" required>
+                                <p class="form-help" id="appointment-phone-help">
+                                    Enter a fictional 10-digit number with or without dashes.
+                                </p>
+                            </div>
+
+                            <div class="form-field">
                                 <label for="department">Department (required)</label>
                                 <select id="department" name="Department" required>
                                     <option value="">Select a department</option>
@@ -233,6 +243,10 @@
                                     <div>
                                         <dt>Patient Name</dt>
                                         <dd id="summary-name"></dd>
+                                    </div>
+                                    <div>
+                                        <dt>Phone Number</dt>
+                                        <dd id="summary-phone"></dd>
                                     </div>
                                     <div>
                                         <dt>Department</dt>
@@ -288,6 +302,7 @@
         const form = document.getElementById("appointment-form");
         const dateInput = document.getElementById("preferred-date");
         const patientName = document.getElementById("patient-name");
+        const patientPhone = document.getElementById("patient-phone");
         const summary = document.getElementById("request-summary");
         const summaryHeading = document.getElementById("summary-heading");
         const sendButton = document.getElementById("send-request");
@@ -317,6 +332,7 @@
             }).format(date);
 
             document.getElementById("summary-name").textContent = details.get("Patient_Name");
+            document.getElementById("summary-phone").textContent = details.get("Phone_Number");
             document.getElementById("summary-department").textContent = details.get("Department");
             document.getElementById("summary-date").textContent = formattedDate;
             document.getElementById("summary-time").textContent = details.get("Preferred_Time");
@@ -333,6 +349,10 @@
             patientName.setCustomValidity("");
         });
 
+        patientPhone.addEventListener("input", () => {
+            patientPhone.setCustomValidity("");
+        });
+
         form.addEventListener("invalid", showForm, true);
 
         form.addEventListener("submit", (event) => {
@@ -342,11 +362,26 @@
                 patientName.value ? "" : "Enter a fictional patient name."
             );
 
+            const phone = patientPhone.value.trim();
+            const phonePattern = /^(?:\d{10}|\d{3}-\d{3}-\d{4})$/;
+
+            patientPhone.setCustomValidity(
+                phonePattern.test(phone)
+                    ? ""
+                    : "Enter 10 digits, such as 3175550142 or 317-555-0142."
+            );
+
             if (!form.checkValidity()) {
                 event.preventDefault();
                 form.reportValidity();
                 return;
             }
+
+            const digits = phone.replace(/-/g, "");
+            patientPhone.value = digits.replace(
+                /^(\d{3})(\d{3})(\d{4})$/,
+                "$1-$2-$3"
+            );
 
             if (event.submitter === sendButton) {
                 return;
