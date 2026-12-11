@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaJam Coffee Bar Menu</title>
+    <link rel="stylesheet" href="javajam.css">
+    <style>
+        .menu-option {
+            display: inline-block;
+            margin-right: 0.75em;
+        }
+
+        .menu-option input {
+            display: inline-block;
+            width: auto;
+            margin: 0 0.25em 0 0;
+        }
+
+        .menu-option label {
+            display: inline;
+            float: none;
+            width: auto;
+            padding: 0;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <header>
+            <h1><a href="index.html">JavaJam Coffee Bar</a></h1>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html" aria-current="page">Menu</a></li>
+                <li><a href="music.html">Music</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <div id="heromugs"></div>
+
+            <h2>Coffee at JavaJam</h2>
+
+            <p>
+                Indulge in our locally roasted free-trade coffee and enjoy the
+                aroma, the smooth taste, the caffeine! Join our Mug Club and
+                get a 10% discount on each cup of coffee you purchase
+                &mdash; ask the barista for details.
+            </p>
+
+            <table>
+                <tbody>
+                    <tr>
+                        <th scope="row" id="just-java">Just Java</th>
+                        <td>
+                            Regular house blend, decaffeinated coffee, or flavor of the day.<br>
+                            <span class="menu-option">
+                                <input type="checkbox" id="java-endless"
+                                       aria-labelledby="just-java java-endless-label">
+                                <label for="java-endless" id="java-endless-label">
+                                    Endless Cup $3.50
+                                </label>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" id="cafe-au-lait">Cafe au Lait</th>
+                        <td>
+                            House blended coffee infused into a smooth, steamed milk.<br>
+                            <span class="menu-option">
+                                <input type="checkbox" id="cafe-single"
+                                       aria-labelledby="cafe-au-lait cafe-single-label">
+                                <label for="cafe-single" id="cafe-single-label">Single $4.00</label>
+                            </span>
+                            <span class="menu-option">
+                                <input type="checkbox" id="cafe-double"
+                                       aria-labelledby="cafe-au-lait cafe-double-label">
+                                <label for="cafe-double" id="cafe-double-label">Double $5.00</label>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" id="iced-cappuccino">Iced Cappuccino</th>
+                        <td>
+                            Sweetened espresso blended with icy-cold milk and served
+                            in a chilled glass.<br>
+                            <span class="menu-option">
+                                <input type="checkbox" id="cappuccino-single"
+                                       aria-labelledby="iced-cappuccino cappuccino-single-label">
+                                <label for="cappuccino-single" id="cappuccino-single-label">
+                                    Single $5.00
+                                </label>
+                            </span>
+                            <span class="menu-option">
+                                <input type="checkbox" id="cappuccino-double"
+                                       aria-labelledby="iced-cappuccino cappuccino-double-label">
+                                <label for="cappuccino-double" id="cappuccino-double-label">
+                                    Double $6.50
+                                </label>
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+                <section aria-labelledby="order-heading">
+                    <h2 id="order-heading">Order Summary</h2>
+                    <ul id="order-items" hidden></ul>
+
+                    <p id="order-status" role="status">Select a drink to see your total.</p>
+
+                    <p>
+                        <button type="button" id="clear-order" disabled>Clear Selections</button>
+                    </p>
+                </section>
+        </main>
+
+        <footer>
+            Copyright &copy; 2020 JavaJam Coffee Bar<br>
+            <a href="mailto:ivanloe@manuel.com">ivanloe@manuel.com</a>
+        </footer>
+    </div>
+    <script>
+    const menuOptions = [
+        { id: "java-endless", name: "Just Java — Endless Cup", cents: 350 },
+        { id: "cafe-single", name: "Cafe au Lait — Single", cents: 400 },
+        { id: "cafe-double", name: "Cafe au Lait — Double", cents: 500 },
+        { id: "cappuccino-single", name: "Iced Cappuccino — Single", cents: 500 },
+        { id: "cappuccino-double", name: "Iced Cappuccino — Double", cents: 650 }
+    ];
+
+    const options = menuOptions.map(option => ({
+        ...option,
+        checkbox: document.getElementById(option.id)
+    }));
+
+    const orderItems = document.getElementById("order-items");
+    const orderStatus = document.getElementById("order-status");
+    const clearOrder = document.getElementById("clear-order");
+
+    function formatPrice(cents) {
+        return "$" + (cents / 100).toFixed(2);
+    }
+
+        function updateOrder() {
+            const selected = options.filter(option => option.checkbox.checked);
+            let totalCents = 0;
+
+            orderItems.replaceChildren();
+
+            for (const option of selected) {
+                const item = document.createElement("li");
+                item.textContent = option.name + " · " + formatPrice(option.cents);
+                orderItems.append(item);
+                totalCents += option.cents;
+            }
+
+            orderItems.hidden = selected.length === 0;
+            clearOrder.disabled = selected.length === 0;
+            orderStatus.textContent = selected.length === 0
+                ? "Select a drink to see your total."
+                : "Total " + formatPrice(totalCents);
+        }
+
+        for (const option of options) {
+            option.checkbox.addEventListener("change", updateOrder);
+        }
+
+        clearOrder.addEventListener("click", () => {
+            for (const option of options) {
+                option.checkbox.checked = false;
+            }
+
+            options[0].checkbox.focus();
+            updateOrder();
+        });
+
+        updateOrder();
+    </script>
+</body>
+</html>
